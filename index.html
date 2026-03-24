@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Основи JavaScript</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #0f172a, #111827, #1e293b);
+      color: white;
+      padding: 30px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #38bdf8;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 18px;
+      padding: 20px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 20px rgba(0, 191, 255, 0.08);
+    }
+
+    .card h2 {
+      margin-top: 0;
+      color: #67e8f9;
+      font-size: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      margin: 8px 0;
+      border: none;
+      border-radius: 10px;
+      outline: none;
+      font-size: 14px;
+    }
+
+    button {
+      margin-top: 8px;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 10px;
+      background: #0ea5e9;
+      color: white;
+      cursor: pointer;
+      font-size: 14px;
+      transition: 0.25s;
+    }
+
+    button:hover {
+      transform: scale(1.04);
+      box-shadow: 0 0 15px #0ea5e9;
+    }
+
+    .result {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.25);
+      min-height: 44px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .full {
+      grid-column: 1 / -1;
+    }
+  </style>
+</head>
+<body>
+  <h1>Основи JavaScript: Функції, умовні оператори, та callback-и:</h1>
+
+  <div class="container">
+    <div class="card">
+      <h2>#1–2 User Object</h2>
+      <button onclick="showUser()">Показати userObj</button>
+      <div class="result" id="userResult"></div>
+    </div>
+
+    <div class="card">
+      <h2>#3 Upper String</h2>
+      <input id="upperInput" type="text" placeholder="Введи текст" />
+      <button onclick="showUpper()">Перетворити</button>
+      <div class="result" id="upperResult"></div>
+    </div>
+
+    <div class="card">
+      <h2>#4 Even Numbers</h2>
+      <input id="evenInput" type="number" placeholder="Введи число n" />
+      <button onclick="showEven()">Показати парні</button>
+      <div class="result" id="evenResult"></div>
+    </div>
+
+    <div class="card">
+      <h2>#5 Day of Week</h2>
+      <input id="weekInput" type="number" placeholder="Введи число 1–7" />
+      <button onclick="showWeek()">Показати день</button>
+      <div class="result" id="weekResult"></div>
+    </div>
+
+    <div class="card">
+      <h2>#6 Age Classification</h2>
+      <input id="ageInput" type="number" step="0.01" placeholder="Введи вік" />
+      <button onclick="showAgeClass()">Класифікувати</button>
+      <div class="result" id="ageResult"></div>
+    </div>
+
+    <div class="card">
+      <h2>#7 Odd Numbers</h2>
+      <input id="oddInput" type="number" placeholder="Введи число n" />
+      <button onclick="showOdd()">Показати непарні</button>
+      <div class="result" id="oddResult"></div>
+    </div>
+
+    <div class="card full">
+      <h2>#8 mainFunc + callbacks</h2>
+      <input id="aInput" type="number" placeholder="Введи число a" />
+      <input id="bInput" type="number" placeholder="Введи число b" />
+      <button onclick="showMain('random')">cbRandom</button>
+      <button onclick="showMain('pow')">cbPow</button>
+      <button onclick="showMain('add')">cbAdd</button>
+      <div class="result" id="mainResult"></div>
+    </div>
+    <h3></h3>
+  </div>
+
+  <script>
+    // #1
+    const userObj = {
+      firstName: 'Igor',
+      lastName: 'Dubovoi',
+      age: 14,
+      fullName() {
+        return this.firstName + ' ' + this.lastName;
+      }
+    };
+
+    // #3
+    function defUpperStr(str) {
+      return (str || 'default text').toUpperCase();
+    }
+
+    // #4
+    function evenFn(n) {
+      const arr = [];
+      for (let i = 1; i <= n; i++) {
+        if (i % 2 === 0) {
+          arr.push(i);
+        }
+      }
+      return arr;
+    }
+
+    // #5
+    function weekFn(n) {
+      if (typeof n !== 'number' || !Number.isInteger(n)) return null;
+
+      switch (n) {
+        case 1: return 'Понеділок';
+        case 2: return 'Вівторок';
+        case 3: return 'Середа';
+        case 4: return 'Четвер';
+        case 5: return 'П’ятниця';
+        case 6: return 'Субота';
+        case 7: return 'Неділя';
+        default: return null;
+      }
+    }
+
+    // #6
+    function ageClassification(n) {
+      return (n < 0) ? null :
+        (n === 0) ? null :
+        (n <= 24) ? 'Дитинство' :
+        (n <= 44) ? 'Молодість' :
+        (n <= 65) ? 'Зрілість' :
+        (n <= 75) ? 'Старість' :
+        (n <= 90) ? 'Довголіття' :
+        (n <= 122) ? 'Рекорд' :
+        null;
+    }
+
+    // #7
+    function oddFn(n) {
+      const arr = [];
+      let i = 1;
+
+      while (i <= n) {
+        if (i % 2 !== 0) {
+          arr.push(i);
+        }
+        i++;
+      }
+
+      return arr;
+    }
+
+    // #8
+    function mainFunc(a, b, cb) {
+      if (typeof cb !== 'function') return false;
+      return cb(a, b);
+    }
+
+    function cbRandom(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function cbPow(num, pow) {
+      return Math.pow(num, pow);
+    }
+
+    function cbAdd(a, b) {
+      return a + b;
+    }
+
+    // UI
+    function showUser() {
+      document.getElementById('userResult').innerText =
+        `Ім'я: ${userObj.firstName}
+Прізвище: ${userObj.lastName}
+Вік: ${userObj.age}
+Повне ім'я: ${userObj.fullName()}`;
+    }
+
+    function showUpper() {
+      const value = document.getElementById('upperInput').value;
+      document.getElementById('upperResult').innerText = defUpperStr(value);
+    }
+
+    function showEven() {
+      const n = Number(document.getElementById('evenInput').value);
+      document.getElementById('evenResult').innerText = JSON.stringify(evenFn(n));
+    }
+
+    function showWeek() {
+      const n = Number(document.getElementById('weekInput').value);
+      document.getElementById('weekResult').innerText = weekFn(n);
+    }
+
+    function showAgeClass() {
+      const n = Number(document.getElementById('ageInput').value);
+      document.getElementById('ageResult').innerText = ageClassification(n);
+    }
+
+    function showOdd() {
+      const n = Number(document.getElementById('oddInput').value);
+      document.getElementById('oddResult').innerText = JSON.stringify(oddFn(n));
+    }
+
+    function showMain(type) {
+      const a = Number(document.getElementById('aInput').value);
+      const b = Number(document.getElementById('bInput').value);
+      let result;
+
+      if (type === 'random') result = mainFunc(a, b, cbRandom);
+      if (type === 'pow') result = mainFunc(a, b, cbPow);
+      if (type === 'add') result = mainFunc(a, b, cbAdd);
+
+      document.getElementById('mainResult').innerText = result;
+    }
+  </script>
+</body>
+</html>
